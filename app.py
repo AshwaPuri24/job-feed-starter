@@ -18,5 +18,4 @@ def jobs(
     q: str | None = Query(None, description="Case-insensitive substring of the job title"),
     fresher_only: bool = True,
 ):
-    results = search(JOBS, city=city, role_contains=q, fresher_only=fresher_only)
-    return {"count": len(results), "jobs": results}
+    return search(JOBS, city=city, role_contains=q, fresher_only=fresher_only)

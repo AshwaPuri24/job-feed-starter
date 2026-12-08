@@ -10,4 +10,4 @@ pip install fastapi uvicorn
 uvicorn app:app --reload
 curl "http://127.0.0.1:8000/jobs?city=Pune&q=analyst"
 ```
-Query params: `city` (alias/case aware, e.g. `bangalore` -> Bengaluru), `q` (title substring), `fresher_only` (default `true`). Returns `{"count": n, "jobs": [...]}` newest first.
+Query params: `city` (alias/case aware, e.g. `bangalore` -> Bengaluru), `q` (title substring), `fresher_only` (default `true`). Returns a JSON array of jobs, newest first.
