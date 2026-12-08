@@ -1,0 +1,7 @@
+# NOTES
+- **Broke:** `min_years` took the *last* number ("0-2 yrs" -> 2, so 0-2 and 1-3 posts were dropped); `normalize_city` looked up aliases case-sensitively ("Bangalore" missed); `dedupe` keyed on raw strings so "PUNE"/"pune" and case-different titles survived. Bare `pytest -q` also could not import `jobfeed` (no rootdir on path).
+- **Changed:** `min_years` uses `min()` of the numbers; city lookup lowercases and collapses whitespace; `dedupe` keys on casefolded company+title + normalized city, and also on the URL with query/fragment stripped (utm params). Added `pytest.ini` (`pythonpath = .`); tests untouched.
+- **Result:** fresher feed went from 132 to 164 posts; dedupe now removes 94 duplicates (325 -> 231) instead of 59.
+- **Added:** `search(jobs, city=None, role_contains=None, fresher_only=True)` (alias-aware city match, case-insensitive title substring, newest first) and FastAPI `GET /jobs?city=Pune&q=analyst&fresher_only=true` in `app.py`, deployed on Vercel. New tests in `tests/test_search.py` and `tests/test_api.py`.
+- **Threw away / didn't do:** frontend track, pagination, a database, fuzzy search. URL dedupe catches no extra rows in this dataset (key dedupe already does); kept it only as a guard for the case the test names.
+- **Known limits:** data is taken at face value: e.g. "Senior Software Engineer" tagged "Fresher" still shows up. "Navi Mumbai" folds into "Mumbai" because the existing alias map says so. Dedupe keeps the first occurrence, not the newest.
